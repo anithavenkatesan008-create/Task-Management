@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react'
 import './App.css'
 
-const API = 'http://localhost:5000'
+const API = 'https://task-management-0cuq.onrender.com'
 
 function App() {
   const [page, setPage] = useState('login')
@@ -25,7 +25,6 @@ function App() {
   const [dueDateFilter, setDueDateFilter] = useState('all')
   const [message, setMessage] = useState('')
 
-  // Get today's date in YYYY-MM-DD format
   function getTodayDate() {
     const today = new Date()
     const year = today.getFullYear()
@@ -35,10 +34,8 @@ function App() {
     return `${year}-${month}-${day}`
   }
 
-  // Convert task due date into YYYY-MM-DD
   function getTaskDueDate(task) {
     if (!task.due_date) return ''
-
     return String(task.due_date).slice(0, 10)
   }
 
@@ -290,26 +287,22 @@ function App() {
 
   const pendingTasks = tasks.length - completedTasks
 
-  // Apply search, status, priority and due date filters
   const filteredTasks = tasks.filter(task => {
     const matchesSearch = task.title
       .toLowerCase()
       .includes(searchText.toLowerCase())
 
-    // Status filter
     const matchesStatus =
       filter === 'all' ||
       (filter === 'completed' && Boolean(task.completed)) ||
       (filter === 'pending' && !Boolean(task.completed))
 
-    // Priority filter
     const taskPriority = task.priority || 'Medium'
 
     const matchesPriority =
       priorityFilter === 'all' ||
       taskPriority.toLowerCase() === priorityFilter.toLowerCase()
 
-    // Due date filter
     const taskDate = getTaskDueDate(task)
     const today = getTodayDate()
 
@@ -601,7 +594,6 @@ function App() {
             </div>
 
             <div className="task-controls">
-              {/* Search */}
               <input
                 className="search-input"
                 type="text"
@@ -610,7 +602,6 @@ function App() {
                 onChange={e => setSearchText(e.target.value)}
               />
 
-              {/* Status Filter */}
               <select
                 className="filter-select"
                 value={filter}
@@ -621,7 +612,6 @@ function App() {
                 <option value="completed">Completed</option>
               </select>
 
-              {/* Priority Filter */}
               <select
                 className="filter-select"
                 value={priorityFilter}
@@ -633,7 +623,6 @@ function App() {
                 <option value="Low">Low Priority</option>
               </select>
 
-              {/* Due Date Filter */}
               <select
                 className="filter-select"
                 value={dueDateFilter}
